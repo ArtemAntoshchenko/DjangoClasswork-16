@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>default</title>
+</head>
+<body>
+    <form method="POST" action="create/">
+        {% csrf_token %}
+            <p></p>Введите имя
+            <p></p><input type="text" name="name">
+            <p></p>Введите возраст
+            <p></p><input type="number" name="age">
+            <p></p><input type="submit" value="Сохранить">
+    </form>
+    <h2>Список пользователей</h2>
+    <table>
+        <thead><th>Id</th><th>Имя</th><th>Возраст</th><th></th></thead>
+        {% for person in people %}
+        <tr>
+            <td>{{ person.id }}</td>
+            <td>{{ person.name }}</td>
+            <td>{{ person.age }}</td>
+            <td><a href="edit/{{person.id}}">Изменить</a> | <a href="delete/{{person.id}}">Удалить</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

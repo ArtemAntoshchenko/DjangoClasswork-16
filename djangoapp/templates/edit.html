@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>METANIT.COM</title>
+</head>
+<body>
+    <form method="POST">
+        {% csrf_token %}
+        <p></p> <label>Введите имя </label>
+        <p></p><input type="text" name="name" value="{{person.name}}">
+        <p></p>Введите возраст
+        <p></p><input type="number" name="age" value="{{person.age}}">
+        <p></p><input type="submit" value="Сохранить" >
+    </form>
+</body>
+</html>
